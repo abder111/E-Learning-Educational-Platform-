@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Course Discussions</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8 flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Discussions</h1>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        <a th:href="@{/student/courses/{id}(id=${course.id})}"
+                            class="hover:text-indigo-600 dark:hover:text-indigo-400">
+                            <span th:text="${course.title}">Course Name</span>
+                        </a>
+                        &nbsp;/&nbsp; Forum
+                    </p>
+                </div>
+                <a th:href="@{/course/{id}/discussions/create(id=${course.id})}"
+                    class="btn btn-primary flex items-center shadow-lg">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    New Discussion
+                </a>
+            </div>
+
+            <!-- List -->
+            <div class="space-y-4">
+                <div th:each="discussion : ${discussions}"
+                    class="card p-6 hover:shadow-md transition-shadow dark:hover:border-indigo-500/50">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1 min-w-0">
+                            <h2 class="text-xl font-bold mb-1">
+                                <a th:href="@{/course/{cid}/discussions/{did}(cid=${course.id},did=${discussion.id})}"
+                                    class="text-gray-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                    th:text="${discussion.title}">
+                                    Discussion Title
+                                </a>
+                            </h2>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm line-clamp-2 mb-3"
+                                th:text="${discussion.content}">
+                                Content preview...
+                            </p>
+                            <div class="flex items-center text-xs text-gray-500 dark:text-gray-400 space-x-4">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center mr-2 text-indigo-700 dark:text-indigo-300 font-bold text-[10px]"
+                                        th:text="${#strings.substring(discussion.author.username,0,1).toUpperCase()}">
+                                        A
+                                    </div>
+                                    <span th:text="${discussion.author.username}">Author</span>
+                                </div>
+                                <span>&bull;</span>
+                                <span th:text="${#temporals.format(discussion.createdAt, 'dd MMM yyyy')}">Date</span>
+                                <span>&bull;</span>
+                                <span class="flex items-center text-indigo-600 dark:text-indigo-400">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    <span th:text="${discussion.comments.size()}">0</span> replies
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${#lists.isEmpty(discussions)}" class="text-center py-12">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 dark:bg-slate-800 mb-4">
+                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 dark:text-white">No discussions yet</h3>
+                    <p class="mt-1 text-gray-500 dark:text-gray-400">Be the first to ask a question or start a topic!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

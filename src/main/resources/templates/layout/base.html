@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Platform</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#6b7280'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {
+          delimiters: [
+              {left: '$$', right: '$$', display: true},
+              {left: '$', right: '$', display: false}
+          ]
+        });"></script>
+
+    <!-- Mermaid for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default',
+            securityLevel: 'loose'
+        });
+    </script>
+
+    <!-- Dark Mode Script -->
+    <script>
+        // Initialize theme from localStorage or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Toggle function
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+
+            // Reinitialize Mermaid with new theme
+            if (typeof mermaid !== 'undefined') {
+                mermaid.initialize({
+                    theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default'
+                });
+            }
+        }
+
+        // Keyboard shortcut: Ctrl+Shift+D
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+                e.preventDefault();
+                toggleTheme();
+            }
+        });
+    </script>
+</head>
+
+<body th:with="isAdmin=${#authorization.expression('hasRole(''ADMIN'')')},
+               isTeacher=${#authorization.expression('hasRole(''TEACHER'')')},
+               isStudent=${#authorization.expression('hasRole(''STUDENT'')')}">
+
+    <!-- Navbar: Solid background, high contrast border -->
+    <nav class="navbar sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Left Side -->
+                <div class="flex items-center space-x-8">
+                    <!-- Brand -->
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+                            AI Learning Platform
+                        </span>
+                    </div>
+
+                    <!-- Desktop Nav -->
+                    <div class="hidden sm:flex sm:space-x-4">
+                        <a th:href="@{/}"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            Home
+                        </a>
+
+                        <a th:href="@{/admin/dashboard}" sec:authorize="hasRole('ADMIN')"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            Dashboard
+                        </a>
+
+                        <a th:href="@{/teacher/courses}" sec:authorize="hasRole('TEACHER')"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            My Courses
+                        </a>
+
+                        <a th:href="@{/student/courses}" sec:authorize="hasRole('STUDENT')"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            Browse
+                        </a>
+
+                        <a th:href="@{/student/grades}" sec:authorize="hasRole('STUDENT')"
+                            class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                            Grades
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side -->
+                <div class="flex items-center space-x-4">
+                    <!-- Notifications -->
+                    <div th:if="${#authentication.name != 'anonymousUser'}" class="relative mr-2"
+                        id="notificationContainer">
+                        <button onclick="toggleNotifications()"
+                            class="relative p-2 text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                            </svg>
+                            <span id="notificationBadge"
+                                class="hidden absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-bold leading-none text-red-100 transform translate-x-1/4 -translate-y-1/4 bg-red-600 rounded-full">0</span>
+                        </button>
+
+                        <div id="notificationDropdown"
+                            class="hidden absolute right-0 mt-2 w-80 bg-white dark:bg-slate-800 rounded-xl shadow-2xl overflow-hidden z-50 border border-gray-100 dark:border-slate-700 transform origin-top-right transition-all">
+                            <div
+                                class="p-3 border-b border-gray-100 dark:border-slate-700 flex justify-between items-center bg-gray-50 dark:bg-slate-900/50">
+                                <h3 class="font-bold text-gray-900 dark:text-white text-sm">Notifications</h3>
+                            </div>
+                            <div id="notificationList" class="max-h-96 overflow-y-auto">
+                                <div class="p-4 text-center text-sm text-gray-500">No new notifications</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle dark mode">
+                        <!-- Sun Icon -->
+                        <svg class="hidden dark:block w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <!-- Moon Icon -->
+                        <svg class="block dark:hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div th:if="${#authentication.name != 'anonymousUser'}" class="flex items-center space-x-3">
+                        <a th:href="@{/profile}"
+                            class="text-sm text-right hidden md:block hover:opacity-80 transition-opacity">
+                            <p class="font-medium text-gray-900 dark:text-white" th:text="${#authentication.name}"></p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 capitalize"
+                                th:text="${#authentication.getAuthorities()[0].authority.replace('ROLE_', '').toLowerCase()}">
+                                Role</p>
+                        </a>
+                        <form th:action="@{/logout}" method="post" class="m-0">
+                            <button type="submit"
+                                class="text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 transition-colors p-2">
+                                <span class="sr-only">Logout</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Auth Buttons -->
+                    <div th:if="${#authentication.name == 'anonymousUser'}" class="flex items-center space-x-2">
+                        <a th:href="@{/login}"
+                            class="text-sm font-medium text-gray-700 dark:text-white hover:text-gray-900 transition-colors">
+                            Log in
+                        </a>
+                        <a th:href="@{/register}" class="btn btn-primary text-sm px-4 py-2">
+                            Sign Up
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content: Simple container, no animation wrapper -->
+    <main class="flex-grow w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div layout:fragment="content">
+                <!-- Page content -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Notification Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('notificationContainer')) {
+                fetchUnreadCount();
+                // Poll every 60s
+                setInterval(fetchUnreadCount, 60000);
+            }
+        });
+
+        async function fetchUnreadCount() {
+            try {
+                const res = await fetch('/api/notifications/unread-count');
+                if (res.ok) {
+                    const data = await res.json();
+                    const badge = document.getElementById('notificationBadge');
+                    if (data.count > 0) {
+                        badge.textContent = data.count > 99 ? '99+' : data.count;
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+            } catch (e) { console.error('Failed to fetch notifications', e); }
+        }
+
+        async function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            const isHidden = dropdown.classList.contains('hidden');
+
+            if (isHidden) {
+                dropdown.classList.remove('hidden');
+                loadNotifications();
+            } else {
+                dropdown.classList.add('hidden');
+            }
+        }
+
+        async function loadNotifications() {
+            const list = document.getElementById('notificationList');
+            list.innerHTML = '<div class="p-4 text-center text-sm text-gray-500">Loading...</div>';
+
+            try {
+                const res = await fetch('/api/notifications');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.length === 0) {
+                        list.innerHTML = '<div class="p-4 text-center text-sm text-gray-500">No notifications</div>';
+                        return;
+                    }
+
+                    list.innerHTML = data.map(n => `
+                        <div class="p-3 border-b border-gray-100 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors ${!n.read ? 'bg-indigo-50/50 dark:bg-indigo-900/20' : ''}">
+                            <a href="${n.link}" onclick="markRead(${n.id})" class="block">
+                                <p class="text-sm text-gray-800 dark:text-gray-200 ${!n.read ? 'font-semibold' : ''}">${n.message}</p>
+                                <p class="text-xs text-gray-400 mt-1">${new Date(n.createdAt).toLocaleDateString()}</p>
+                            </a>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) {
+                list.innerHTML = '<div class="p-4 text-center text-sm text-red-500">Failed to load</div>';
+            }
+        }
+
+        async function markRead(id) {
+            try {
+                await fetch(`/api/notifications/${id}/read`, { method: 'POST' });
+                fetchUnreadCount(); // Update badge
+            } catch (e) { }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('notificationContainer');
+            const dropdown = document.getElementById('notificationDropdown');
+            if (container && !container.contains(e.target) && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>

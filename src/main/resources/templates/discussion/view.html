@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title th:text="${discussion.title}">Discussion</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-4xl mx-auto">
+            <!-- Breadcrumb -->
+            <a th:href="@{/course/{id}/discussions(id=${course.id})}"
+                class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 flex items-center mb-6 transition-colors">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Discussions
+            </a>
+
+            <!-- Main Post -->
+            <div class="card p-8 mb-8 border-l-4 border-indigo-500">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4" th:text="${discussion.title}">Topic
+                </h1>
+
+                <div
+                    class="flex items-center text-sm text-gray-500 dark:text-gray-400 mb-6 pb-6 border-b border-gray-100 dark:border-slate-700">
+                    <div class="flex items-center mr-6">
+                        <div class="w-8 h-8 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center mr-3 text-indigo-700 dark:text-indigo-300 font-bold"
+                            th:text="${#strings.substring(discussion.author.username,0,1).toUpperCase()}">A</div>
+                        <span class="font-medium text-gray-900 dark:text-white"
+                            th:text="${discussion.author.username}">Author</span>
+                    </div>
+                    <span>Posted on <span
+                            th:text="${#temporals.format(discussion.createdAt, 'dd MMMM yyyy, HH:mm')}">Date</span></span>
+                </div>
+
+                <div class="prose prose-lg max-w-none dark:prose-invert text-gray-700 dark:text-gray-300">
+                    <p th:text="${discussion.content}" class="whitespace-pre-wrap">Content...</p>
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="space-y-8">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    <span th:text="${discussion.comments.size()}">0</span> Comments
+                </h3>
+
+                <!-- List Comments -->
+                <div class="space-y-6">
+                    <div th:each="comment : ${discussion.comments}" class="flex space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-slate-700 flex items-center justify-center text-gray-600 dark:text-gray-300 font-bold"
+                                th:text="${#strings.substring(comment.author.username,0,1).toUpperCase()}">
+                                U
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div
+                                class="bg-gray-50 dark:bg-slate-800 rounded-2xl rounded-tl-none p-4 shadow-sm border border-gray-100 dark:border-slate-700">
+                                <div class="flex justify-between items-baseline mb-2">
+                                    <span class="font-bold text-gray-900 dark:text-white"
+                                        th:text="${comment.author.username}">User</span>
+                                    <span class="text-xs text-gray-500 dark:text-gray-400"
+                                        th:text="${#temporals.format(comment.createdAt, 'dd MMM, HH:mm')}">Date</span>
+                                </div>
+                                <p class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap"
+                                    th:text="${comment.content}">Comment body</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Comment Form -->
+                <div
+                    class="card p-6 bg-indigo-50/50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-800/30">
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-4">Leave a reply</h4>
+                    <form th:action="@{/course/{cid}/discussions/{did}/comment(cid=${course.id},did=${discussion.id})}"
+                        method="post">
+                        <div class="mb-4">
+                            <textarea name="content" rows="4" required placeholder="Write your response..."
+                                class="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white"></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="btn btn-primary">
+                                Post Reply
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

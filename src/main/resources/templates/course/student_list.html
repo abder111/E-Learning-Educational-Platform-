@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>My Learning</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+
+        <!-- Enrolled Courses -->
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">My Enrolled Courses</h2>
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-10">
+            <div th:each="course : ${enrolledCourses}"
+                class="bg-white dark:bg-slate-800 overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow border border-gray-200 dark:border-slate-700">
+                <div class="px-4 py-5 sm:p-6">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white" th:text="${course.title}">
+                        Course Title</h3>
+                    <p class="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400"
+                        th:text="${'Taught by ' + course.teacher.username}">
+                        Teacher</p>
+                    <div class="mt-4">
+                        <a th:href="@{/student/courses/{id}(id=${course.id})}"
+                            class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300 font-medium">Continue
+                            Learning &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <p th:if="${#lists.isEmpty(enrolledCourses)}" class="text-gray-500 dark:text-gray-400 col-span-3">
+                You are not enrolled in any courses. Please contact your teacher to get access to specific courses.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

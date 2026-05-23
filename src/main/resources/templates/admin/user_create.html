@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Create User - Admin Dashboard</title>
+</head>
+
+<body>
+    <div layout:fragment="content" class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Create New User</h1>
+                    <p class="text-gray-600 dark:text-gray-400 mt-1">Add a new administrator, teacher, or student</p>
+                </div>
+                <a th:href="@{/admin/users}"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors">
+                    Back to Users
+                </a>
+            </div>
+
+            <div th:if="${error}"
+                class="mb-6 p-4 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-200 rounded-lg text-sm border border-red-200 dark:border-red-800">
+                <span th:text="${error}">Error message</span>
+            </div>
+
+            <!-- Creation Form -->
+            <div
+                class="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-gray-200 dark:border-slate-700 overflow-hidden">
+                <form th:action="@{/admin/users/create}" method="post" class="p-8 space-y-6">
+
+                    <!-- Username -->
+                    <div>
+                        <label for="username"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                        <input type="text" name="username" id="username" required
+                            class="block w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label for="password"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                        <input type="password" name="password" id="password" required
+                            class="block w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div>
+                        <label for="role"
+                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Role</label>
+                        <select name="role" id="role" required
+                            class="block w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                            <option value="ROLE_STUDENT">Student</option>
+                            <option value="ROLE_TEACHER">Teacher</option>
+                            <option value="ROLE_ADMIN">Administrator</option>
+                        </select>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                            <strong>Note:</strong> Administrators have full access. Teachers can manage courses.
+                            Students can only take courses.
+                        </p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit"
+                            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all">
+                            Create User
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

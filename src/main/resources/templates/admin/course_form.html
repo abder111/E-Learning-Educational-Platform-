@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Manage Course</title>
+</head>
+
+<body>
+
+    <div layout:fragment="content">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="md:flex md:items-center md:justify-between mb-8">
+                <h1 class="text-3xl font-bold leading-tight text-slate-900 dark:text-white"
+                    th:text="${course.id == null ? 'Create Course' : 'Edit Course'}">Manage Course</h1>
+            </div>
+
+            <form th:action="@{/admin/courses/save}" th:object="${course}" method="post"
+                class="space-y-6 bg-white dark:bg-slate-800 shadow px-4 py-5 sm:rounded-lg sm:p-6 text-left">
+                <input type="hidden" th:field="*{id}" />
+
+                <div>
+                    <label for="title" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Course Title
+                    </label>
+                    <div class="mt-1">
+                        <input type="text" id="title" th:field="*{title}" required
+                            class="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="content" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Course Content (Text/Markdown)
+                    </label>
+                    <div class="mt-1">
+                        <textarea id="content" th:field="*{content}" rows="15" required
+                            class="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white font-mono"></textarea>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                        This content will be used for AI RAG indexing and Flashcards generation.
+                    </p>
+                </div>
+
+                <div class="flex justify-end space-x-3">
+                    <a th:href="@{/admin/courses}"
+                        class="inline-flex justify-center py-2 px-4 border border-slate-300 dark:border-slate-600 shadow-sm text-sm font-medium rounded-md text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                        class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Save Course
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

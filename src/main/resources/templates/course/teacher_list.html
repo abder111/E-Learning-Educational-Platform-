@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Manage Courses</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white">My Courses</h1>
+            <a th:href="@{/teacher/courses/create}"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded shadow-md transition-colors">
+                + Create Course
+            </a>
+        </div>
+
+        <div
+            class="bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-md border border-gray-200 dark:border-slate-700">
+            <ul role="list" class="divide-y divide-gray-200 dark:divide-slate-700">
+                <li th:each="course : ${courses}">
+                    <div class="px-4 py-4 sm:px-6 hover:bg-gray-50 dark:hover:bg-slate-700/50 transition-colors">
+                        <div class="flex items-center justify-between">
+                            <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 truncate"
+                                th:text="${course.title}">Back End
+                                Developer</p>
+                            <div class="ml-2 flex-shrink-0 flex">
+                                <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                                    th:if="${course.published}">
+                                    Published
+                                </p>
+                                <p class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+                                    th:unless="${course.published}">
+                                    Draft
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-2 sm:flex sm:justify-between">
+                            <div class="sm:flex">
+                                <p class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                                    Content length: <span th:text="${#strings.length(course.content)}"
+                                        class="ml-1">0</span> chars
+                                </p>
+                            </div>
+                            <div class="mt-2 flex items-center text-sm sm:mt-0">
+                                <!-- Publish Form (only if not published) -->
+                                <form th:if="${!course.published}"
+                                    th:action="@{/teacher/courses/{id}/publish(id=${course.id})}" method="post"
+                                    style="display: inline;">
+                                    <button type="submit"
+                                        class="text-green-600 hover:text-green-900 dark:text-green-400 dark:hover:text-green-300 mr-4 font-medium transition-colors">
+                                        Publish
+                                    </button>
+                                </form>
+
+                                <a th:href="@{/teacher/courses/{id}/edit(id=${course.id})}"
+                                    class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-4 transition-colors">Edit</a>
+                                <a th:href="@{/teacher/courses/{id}/analytics(id=${course.id})}"
+                                    class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-4 transition-colors">Analytics</a>
+                                <a th:href="@{/teacher/courses/{id}/students(id=${course.id})}"
+                                    class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors">Students</a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li th:if="${#lists.isEmpty(courses)}"
+                    class="px-4 py-4 sm:px-6 text-center text-gray-500 dark:text-gray-400">
+                    No courses found. Create one to get started.
+                </li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

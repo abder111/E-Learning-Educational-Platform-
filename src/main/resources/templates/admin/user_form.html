@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Edit User</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="md:flex md:items-center md:justify-between mb-8">
+                <h1 class="text-3xl font-bold leading-tight text-slate-900 dark:text-white">Edit User</h1>
+            </div>
+
+            <form th:action="@{/admin/users/save}" method="post"
+                class="space-y-6 bg-white dark:bg-slate-800 shadow px-4 py-5 sm:rounded-lg sm:p-6 text-left">
+                <input type="hidden" name="id" th:value="${user.id}" />
+
+                <div>
+                    <label for="username" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Username
+                    </label>
+                    <div class="mt-1">
+                        <input type="text" id="username" name="username" th:value="${user.username}" required
+                            class="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Email
+                    </label>
+                    <div class="mt-1">
+                        <input type="email" id="email" name="email" th:value="${user.email}"
+                            class="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="role" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        Role
+                    </label>
+                    <div class="mt-1">
+                        <select id="role" name="role"
+                            class="block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white">
+                            <option value="ROLE_STUDENT" th:selected="${user.role.name() == 'ROLE_STUDENT'}">Student
+                            </option>
+                            <option value="ROLE_TEACHER" th:selected="${user.role.name() == 'ROLE_TEACHER'}">Teacher
+                            </option>
+                            <option value="ROLE_ADMIN" th:selected="${user.role.name() == 'ROLE_ADMIN'}">Admin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                        New Password <span class="text-slate-500 font-normal">(leave blank to keep current)</span>
+                    </label>
+                    <div class="mt-1">
+                        <input type="password" id="password" name="password"
+                            class="appearance-none block w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white dark:bg-slate-700 text-slate-900 dark:text-white">
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3">
+                    <a th:href="@{/admin/users}"
+                        class="inline-flex justify-center py-2 px-4 border border-slate-300 dark:border-slate-600 shadow-sm text-sm font-medium rounded-md text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Cancel
+                    </a>
+                    <button type="submit"
+                        class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Update User
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

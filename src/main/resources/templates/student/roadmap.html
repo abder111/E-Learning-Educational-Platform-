@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Learning Roadmap</title>
+</head>
+
+<body>
+    <div layout:fragment="content" class="min-h-screen bg-slate-50 dark:bg-slate-900 -mt-8 pt-12 pb-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header section with abstract background blob -->
+            <div class="relative mb-12 text-center">
+                <div
+                    class="absolute inset-0 -top-20 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(79,70,229,0.1),transparent_50%)]">
+                </div>
+
+                <div
+                    class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-sm font-bold mb-6 border border-indigo-100 dark:border-indigo-800/50">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    AI Generated Personalized Path
+                </div>
+
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
+                    Your Learning <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Roadmap</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-400">
+                    We've mapped out the key milestones and progression steps to help you master this course
+                    effectively.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Main Roadmap display -->
+                <div class="lg:col-span-3">
+                    <div
+                        class="relative bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-gray-200 dark:border-slate-700 overflow-hidden group min-h-[600px] flex items-center justify-center p-8">
+                        <!-- Abstract Mesh Background for the diagram -->
+                        <div
+                            class="absolute inset-0 opacity-10 dark:opacity-20 pointer-events-none transition-transform duration-1000 group-hover:scale-110">
+                            <div
+                                class="absolute top-0 -left-20 w-80 h-80 bg-purple-400 rounded-full mix-blend-multiply filter blur-3xl">
+                            </div>
+                            <div
+                                class="absolute bottom-0 -right-20 w-80 h-80 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl">
+                            </div>
+                        </div>
+
+                        <div id="roadmap-container" class="relative z-10 w-full">
+                            <div class="mermaid-wrap opacity-0 transition-opacity duration-700">
+                                <div class="mermaid flex justify-center" th:utext="${roadmap}">
+                                    graph TD;
+                                    A[Start] --> B[Loading Path...];
+                                </div>
+                            </div>
+
+                            <!-- Loading Skeleton (visible while Mermaid renders) -->
+                            <div id="mermaid-skeleton" class="flex flex-col items-center space-y-4">
+                                <div
+                                    class="flex items-center space-x-2 animate-pulse text-indigo-600 dark:text-indigo-400 font-bold">
+                                    <svg class="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                            stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                        </path>
+                                    </svg>
+                                    Crafting your visual path...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Sidebar -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div
+                        class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-slate-700">
+                        <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">How
+                            to Use</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div
+                                    class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">
+                                    1</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Follow the arrows to see the logical
+                                    progression.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div
+                                    class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">
+                                    2</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Click and drag to pan across the
+                                    diagram.</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div
+                                    class="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold mr-3 mt-0.5">
+                                    3</div>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Each node represents a major topic
+                                    or milestone.</p>
+                            </li>
+                        </ul>
+                        <div class="mt-8 pt-6 border-t border-gray-100 dark:border-slate-700">
+                            <form th:action="@{/student/course/{id}/roadmap/regenerate(id=${courseId})}" method="post">
+                                <button type="submit"
+                                    class="w-full inline-flex items-center justify-center px-4 py-2 border border-gray-300 dark:border-slate-600 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                    Regenerate Path
+                                </button>
+                            </form>
+                            <p class="mt-2 text-[10px] text-center text-gray-400">Not happy with this path? Try again.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-600 rounded-2xl p-6 text-white shadow-xl shadow-indigo-500/20">
+                        <h3 class="font-bold flex items-center mb-3 text-lg">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Time to Study?
+                        </h3>
+                        <p class="text-indigo-100 text-sm mb-6">
+                            Ready to dive into the first node? Start your journey and test your knowledge.
+                        </p>
+                        <a th:href="@{/student/course/{id}(id=${courseId})}"
+                            class="block w-full text-center px-4 py-3 bg-white text-indigo-600 font-bold rounded-xl shadow-lg hover:shadow-2xl transition-all transform hover:scale-[1.03]">
+                            View Course Details
+                        </a>
+                    </div>
+
+                    <a th:href="@{/student/courses}"
+                        class="flex items-center justify-center text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 font-medium transition-colors group">
+                        <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        Back to Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const wrap = document.querySelector('.mermaid-wrap');
+                const skeleton = document.getElementById('mermaid-skeleton');
+                const mermaidEl = document.querySelector('.mermaid');
+
+                if (typeof mermaid === 'undefined' || !mermaidEl) {
+                    if (skeleton) skeleton.classList.add('hidden');
+                    return;
+                }
+
+                // Re-initialize mermaid with custom theme for roadmap
+                mermaid.initialize({
+                    startOnLoad: false,
+                    suppressErrorRendering: true,
+                    theme: document.documentElement.classList.contains('dark') ? 'dark' : 'neutral',
+                    flowchart: {
+                        useMaxWidth: true,
+                        htmlLabels: true,
+                        curve: 'basis'
+                    },
+                    securityLevel: 'loose',
+                    themeVariables: {
+                        primaryColor: '#4f46e5',
+                        primaryTextColor: '#fff',
+                        primaryBorderColor: '#4f46e5',
+                        lineColor: '#6366f1',
+                        secondaryColor: '#818cf8',
+                        tertiaryColor: '#f5f3ff'
+                    }
+                });
+
+                // Render the mermaid diagram
+                mermaid.run({ nodes: [mermaidEl] }).then(function () {
+                    // Success - show the diagram
+                    if (wrap) wrap.classList.remove('opacity-0');
+                    if (skeleton) skeleton.classList.add('hidden');
+                }).catch(function (err) {
+                    console.error('Mermaid render error:', err);
+                    if (skeleton) skeleton.classList.add('hidden');
+                    // Show a friendly error with regenerate option
+                    var container = document.getElementById('roadmap-container');
+                    if (container) {
+                        container.innerHTML = '<div class="text-center py-12">' +
+                            '<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-100 dark:bg-amber-900/30 mb-4">' +
+                            '<svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+                            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>' +
+                            '</svg></div>' +
+                            '<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Roadmap Rendering Issue</h3>' +
+                            '<p class="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">The AI generated a diagram with formatting issues. Click Regenerate to create a new one.</p>' +
+                            '<p class="text-xs text-gray-400 mb-4">Error: ' + (err.message || err) + '</p>' +
+                            '</div>';
+                    }
+                });
+            });
+        </script>
+
+        <style>
+            /* Custom Mermaid Node Styling */
+            .mermaid svg {
+                background: transparent !important;
+                filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+                max-width: 100%;
+                height: auto;
+            }
+
+            .dark .mermaid svg {
+                filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.4));
+            }
+
+            .node rect,
+            .node circle,
+            .node polygon {
+                stroke-width: 2px !important;
+                rx: 12px;
+                ry: 12px;
+                transition: all 0.3s ease;
+            }
+
+            .node:hover rect {
+                fill: #6366f1 !important;
+                stroke: #4f46e5 !important;
+                transform: translateY(-2px);
+            }
+
+            .mermaid .label {
+                font-family: 'Inter', sans-serif !important;
+                font-weight: 600 !important;
+            }
+        </style>
+    </div>
+</body>
+
+</html>

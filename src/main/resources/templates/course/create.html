@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Create Course</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-3xl mx-auto bg-white shadow sm:rounded-lg p-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-6">Create New Course</h1>
+
+            <form th:action="@{/teacher/courses/create}" th:object="${course}" method="post" class="space-y-6">
+                <div>
+                    <label for="title" class="block text-sm font-medium text-gray-700">Course Title</label>
+                    <input type="text" th:field="*{title}" id="title" required
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label for="content" class="block text-sm font-medium text-gray-700">Course Content (Text)</label>
+                    <p class="text-sm text-gray-500 mb-2">This content will be used by the RAG engine to generate
+                        quizzes.</p>
+                    <textarea th:field="*{content}" id="content" rows="10" required
+                        class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <a th:href="@{/teacher/courses}"
+                        class="bg-gray-200 text-gray-700 px-4 py-2 rounded mr-2 hover:bg-gray-300">Cancel</a>
+                    <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">Create
+                        & Index</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

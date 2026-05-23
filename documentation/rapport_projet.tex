@@ -1,0 +1,1292 @@
+% ============================================================================
+% RAPPORT DE PROJET - PLATEFORME ÉDUCATIVE AVEC IA GÉNÉRATIVE
+% ============================================================================
+\documentclass[12pt,a4paper,french]{report}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{pifont}
+
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, backgrounds, shadows, decorations.pathreplacing}
+\pgfplotsset{compat=1.18}
+
+% ============================================================================
+% CONFIGURATION
+% ============================================================================
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% Couleurs
+\definecolor{primaryblue}{RGB}{79, 70, 229}
+\definecolor{secondarygreen}{RGB}{16, 185, 129}
+\definecolor{accentorange}{RGB}{245, 158, 11}
+\definecolor{darkgray}{RGB}{55, 65, 81}
+\definecolor{lightgray}{RGB}{249, 250, 251}
+\definecolor{codebg}{RGB}{243, 244, 246}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+
+% Configuration des listings pour le code
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{primaryblue}\bfseries,
+    stringstyle=\color{codepurple},
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    numbersep=8pt,
+    stepnumber=1,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{gray!30},
+    tabsize=4,
+    xleftmargin=15pt,
+    framexleftmargin=15pt,
+    aboveskip=12pt,
+    belowskip=12pt
+}
+
+\lstdefinelanguage{Java}{
+    morekeywords={abstract,assert,boolean,break,byte,case,catch,char,class,const,continue,default,do,double,else,enum,extends,final,finally,float,for,goto,if,implements,import,instanceof,int,interface,long,native,new,package,private,protected,public,return,short,static,strictfp,super,switch,synchronized,this,throw,throws,transient,try,void,volatile,while,true,false,null,var,record,sealed,permits,non-sealed,yield},
+    morecomment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]",
+    morestring=[b]',
+    sensitive=true
+}
+
+% Hyperref configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    filecolor=primaryblue,
+    urlcolor=primaryblue,
+    citecolor=primaryblue
+}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\fancyfoot[C]{\textit{Plateforme Éducative avec IA Générative}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% Formatage des titres
+\titleformat{\chapter}[display]
+    {\normalfont\huge\bfseries\color{primaryblue}}
+    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+    {\normalfont\Large\bfseries\color{primaryblue}}
+    {\thesection}{1em}{}
+\titleformat{\subsection}
+    {\normalfont\large\bfseries\color{darkgray}}
+    {\thesubsection}{1em}{}
+
+% Box personnalisée pour les notes
+\newtcolorbox{notebox}{
+    colback=lightgray,
+    colframe=primaryblue,
+    fonttitle=\bfseries,
+    title=\faIcon{info-circle} Note,
+    rounded corners,
+    boxrule=1pt
+}
+
+\newtcolorbox{warningbox}{
+    colback=orange!10,
+    colframe=accentorange,
+    fonttitle=\bfseries,
+    title=\faIcon{exclamation-triangle} Attention,
+    rounded corners,
+    boxrule=1pt
+}
+
+\newtcolorbox{codebox}[1][]{
+    colback=codebg,
+    colframe=gray!50,
+    fonttitle=\bfseries,
+    title=#1,
+    rounded corners,
+    boxrule=0.5pt
+}
+
+% ============================================================================
+% DÉBUT DU DOCUMENT
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+% PAGE DE TITRE
+% ============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    % Logo ou image (optionnel)
+    \begin{tikzpicture}
+        \node[draw=primaryblue, line width=2pt, rounded corners=10pt, inner sep=15pt, fill=primaryblue!10] {
+            \LARGE\textcolor{primaryblue}{\faIcon{graduation-cap} \faIcon{robot}}
+        };
+    \end{tikzpicture}
+    
+    \vspace{1.5cm}
+    
+    {\Huge\bfseries\textcolor{primaryblue}{Plateforme Éducative}\par}
+    \vspace{0.5cm}
+    {\Huge\bfseries\textcolor{primaryblue}{avec IA Générative}\par}
+    
+    \vspace{1cm}
+    
+    {\Large\textit{LLM + RAG + Agent IA}\par}
+    
+    \vspace{2cm}
+    
+    \begin{tikzpicture}
+        \draw[primaryblue, line width=1.5pt] (0,0) -- (10,0);
+    \end{tikzpicture}
+    
+    \vspace{1.5cm}
+    
+    {\Large\textbf{Rapport Technique Détaillé}\par}
+    
+    \vspace{2cm}
+    
+    \begin{tabular}{rl}
+        \textbf{Technologies :} & Spring Boot 3.3 · Java 17 · Groq API \\
+        \textbf{Framework IA :} & RAG (Retrieval-Augmented Generation) \\
+        \textbf{Base de données :} & H2 / PostgreSQL \\
+        \textbf{Frontend :} & Thymeleaf + Tailwind CSS \\
+    \end{tabular}
+    
+    \vfill
+    
+    {\large Décembre 2024\par}
+    
+\end{titlepage}
+
+% ============================================================================
+% TABLE DES MATIÈRES
+% ============================================================================
+\tableofcontents
+\newpage
+
+% ============================================================================
+% CHAPITRE 1 : INTRODUCTION
+% ============================================================================
+\chapter{Introduction}
+
+\section{Contexte du Projet}
+
+Dans le contexte actuel de transformation numérique de l'éducation, l'intégration de l'intelligence artificielle ouvre de nouvelles perspectives pour personnaliser l'apprentissage. Ce projet vise à développer une \textbf{plateforme éducative intelligente} qui exploite les dernières avancées en matière de modèles de langage (LLM) et de recherche augmentée (RAG).
+
+L'objectif principal est de créer un système capable de :
+\begin{itemize}[leftmargin=*]
+    \item Générer automatiquement des quiz adaptés au niveau de chaque étudiant
+    \item Fournir des retours personnalisés grâce à l'IA
+    \item Adapter la difficulté en fonction de la progression
+    \item Offrir un tuteur IA contextuel pour chaque cours
+\end{itemize}
+
+\section{Objectifs Pédagogiques}
+
+La plateforme répond à plusieurs besoins pédagogiques fondamentaux :
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Apprentissage adaptatif} : Le système analyse les performances de l'étudiant et ajuste automatiquement la difficulté des exercices.
+    
+    \item \textbf{Évaluation continue} : Génération illimitée de quiz basés sur le contenu réel des cours.
+    
+    \item \textbf{Feedback intelligent} : Retours constructifs générés par IA après chaque évaluation.
+    
+    \item \textbf{Suivi de progression} : Tableau de bord avec métriques de maîtrise par concept.
+\end{enumerate}
+
+\section{Architecture Générale}
+
+Le système repose sur une architecture en trois couches, enrichie d'une couche IA transversale :
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        layer/.style={draw, rounded corners, minimum width=12cm, minimum height=1.5cm, align=center},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        % Couches
+        \node[layer, fill=accentorange!30] (presentation) at (0,4.5) {\textbf{Couche Présentation}\\Thymeleaf · Controllers MVC · REST API};
+        
+        \node[layer, fill=primaryblue!30] (metier) at (0,2.5) {\textbf{Couche Métier}\\Services · Logique Applicative · Validation};
+        
+        \node[layer, fill=secondarygreen!30] (ia) at (0,0.5) {\textbf{Couche IA}\\AgentIA · RAGEngine · GroqClient};
+        
+        \node[layer, fill=gray!20] (donnees) at (0,-1.5) {\textbf{Couche Données}\\Spring Data JPA · Entities · H2/PostgreSQL};
+        
+        % Flèches
+        \draw[arrow] (presentation) -- (metier);
+        \draw[arrow] (metier) -- (ia);
+        \draw[arrow] (metier) -- (donnees);
+        \draw[arrow] (ia) -- (donnees);
+        
+        % APIs externes
+        \node[draw, rounded corners, fill=purple!20, minimum width=3cm] (groq) at (7,0.5) {Groq API\\(LLM)};
+        \node[draw, rounded corners, fill=blue!20, minimum width=3cm] (hf) at (7,-1) {HuggingFace\\(Embeddings)};
+        
+        \draw[arrow, dashed] (ia) -- (groq);
+        \draw[arrow, dashed] (ia) -- (hf);
+    \end{tikzpicture}
+    \caption{Architecture en couches de la plateforme}
+    \label{fig:architecture}
+\end{figure}
+
+% ============================================================================
+% CHAPITRE 2 : TECHNOLOGIES UTILISÉES
+% ============================================================================
+\chapter{Technologies Utilisées}
+
+\section{Stack Technique}
+
+Le projet utilise un ensemble cohérent de technologies modernes, toutes issues de l'écosystème Java/Spring :
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|p{7cm}|}
+        \hline
+        \textbf{Catégorie} & \textbf{Technologie} & \textbf{Justification} \\
+        \hline
+        \hline
+        Backend & Java 17 & LTS avec fonctionnalités modernes (records, pattern matching) \\
+        \hline
+        Framework & Spring Boot 3.3.0 & Auto-configuration, injection de dépendances, écosystème riche \\
+        \hline
+        Sécurité & Spring Security 6 & Authentification, autorisation par rôles, protection CSRF \\
+        \hline
+        Persistance & Spring Data JPA & Abstraction ORM, repositories automatiques \\
+        \hline
+        BDD Dev & H2 Database & Base embarquée, zéro configuration \\
+        \hline
+        BDD Prod & PostgreSQL & Performance, scalabilité, fiabilité \\
+        \hline
+        Frontend & Thymeleaf & Templating côté serveur, intégration Spring Security \\
+        \hline
+        CSS & Tailwind CSS & Utility-first, responsive, dark mode \\
+        \hline
+        LLM & Groq API & Inférence rapide, modèle Llama 3.3 70B \\
+        \hline
+        Embeddings & HuggingFace & all-MiniLM-L6-v2, 384 dimensions \\
+        \hline
+    \end{tabular}
+    \caption{Stack technologique du projet}
+    \label{tab:stack}
+\end{table}
+
+\section{Dépendances Maven}
+
+Le fichier \texttt{pom.xml} déclare les dépendances suivantes :
+
+\begin{lstlisting}[language=XML, caption=Extrait du pom.xml]
+<dependencies>
+    <!-- Spring Boot Starters -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    </dependency>
+    
+    <!-- Document Processing -->
+    <dependency>
+        <groupId>org.apache.pdfbox</groupId>
+        <artifactId>pdfbox</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+    </dependency>
+</dependencies>
+\end{lstlisting}
+
+\section{Configuration de l'Application}
+
+La configuration est centralisée dans \texttt{application.properties} :
+
+\begin{lstlisting}[caption=Configuration principale]
+# Base de donnees
+spring.datasource.url=jdbc:h2:file:./data/agent_db
+spring.jpa.hibernate.ddl-auto=update
+
+# API IA
+ai.groq.api-key=${GROQ_API_KEY}
+ai.groq.model=llama-3.3-70b-versatile
+ai.huggingface.embedding-api=https://router.huggingface.co/...
+\end{lstlisting}
+
+\begin{notebox}
+Les clés API sensibles sont injectées via des variables d'environnement, conformément aux bonnes pratiques de sécurité.
+\end{notebox}
+
+% ============================================================================
+% CHAPITRE 3 : STRUCTURE DU CODE
+% ============================================================================
+\chapter{Structure du Code Source}
+
+\section{Organisation des Packages}
+
+Le projet suit une structure classique Spring Boot avec une séparation claire des responsabilités :
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        folder/.style={draw, rounded corners, fill=primaryblue!10, minimum width=3.5cm, minimum height=0.8cm, align=center},
+        file/.style={draw, rounded corners, fill=gray!10, minimum width=3cm, minimum height=0.6cm, align=center, font=\small},
+        arrow/.style={->, >=stealth}
+    ]
+        % Root
+        \node[folder, fill=primaryblue!30] (platform) at (0,0) {\textbf{com.example.platform}};
+        
+        % Packages
+        \node[folder] (ai) at (-5,-1.5) {ai/};
+        \node[folder] (config) at (-2.5,-1.5) {config/};
+        \node[folder] (controller) at (0,-1.5) {controller/};
+        \node[folder] (model) at (2.5,-1.5) {model/};
+        \node[folder] (service) at (5,-1.5) {service/};
+        
+        % Sous-éléments ai
+        \node[file] (agentia) at (-6.5,-3) {AgentIA};
+        \node[file] (rag) at (-5,-3) {RAGEngine};
+        \node[file] (groq) at (-3.5,-3) {GroqClient};
+        
+        % Sous-éléments controller
+        \node[file] (quizc) at (-0.8,-3) {QuizController};
+        \node[file] (coursec) at (0.8,-3) {CourseController};
+        
+        % Sous-éléments model
+        \node[file] (user) at (2,-3) {User};
+        \node[file] (course) at (3,-3) {Course};
+        \node[file] (quiz) at (4,-3) {Quiz};
+        
+        % Liens
+        \draw[arrow] (platform) -- (ai);
+        \draw[arrow] (platform) -- (config);
+        \draw[arrow] (platform) -- (controller);
+        \draw[arrow] (platform) -- (model);
+        \draw[arrow] (platform) -- (service);
+        
+        \draw[arrow] (ai) -- (agentia);
+        \draw[arrow] (ai) -- (rag);
+        \draw[arrow] (ai) -- (groq);
+        
+        \draw[arrow] (controller) -- (quizc);
+        \draw[arrow] (controller) -- (coursec);
+        
+        \draw[arrow] (model) -- (user);
+        \draw[arrow] (model) -- (course);
+        \draw[arrow] (model) -- (quiz);
+    \end{tikzpicture}
+    \caption{Arborescence des packages}
+    \label{fig:packages}
+\end{figure}
+
+\section{Rôle de Chaque Package}
+
+\begin{longtable}{|p{2.5cm}|p{2cm}|p{8cm}|}
+    \hline
+    \textbf{Package} & \textbf{Classes} & \textbf{Responsabilité} \\
+    \hline
+    \hline
+    \endhead
+    
+    \texttt{ai/} & 5 & Orchestration IA : génération de quiz via LLM, recherche vectorielle RAG, embeddings \\
+    \hline
+    \texttt{config/} & 4 & Configuration Spring Security, initialisation de la base de données, handlers personnalisés \\
+    \hline
+    \texttt{controller/} & 10 & Points d'entrée HTTP, gestion des requêtes MVC et REST, routage vers les services \\
+    \hline
+    \texttt{dto/} & 2 & Objets de transfert de données pour les analytics et profils de risque \\
+    \hline
+    \texttt{event/} & 2 & Événements applicatifs Spring (QuizCompletedEvent, etc.) \\
+    \hline
+    \texttt{listener/} & 1 & Traitement asynchrone des événements via \texttt{@Async} \\
+    \hline
+    \texttt{model/} & 17 & Entités JPA persistantes (User, Course, Quiz, Question, etc.) \\
+    \hline
+    \texttt{repository/} & 13 & Interfaces Spring Data JPA avec CRUD automatique \\
+    \hline
+    \texttt{service/} & 15 & Logique métier, validation, orchestration des traitements \\
+    \hline
+    \caption{Description des packages}
+    \label{tab:packages}
+\end{longtable}
+
+\section{Point d'Entrée de l'Application}
+
+L'application démarre via la classe \texttt{AiPlatformApplication} :
+
+\begin{lstlisting}[language=Java, caption=Classe principale Spring Boot]
+@SpringBootApplication
+public class AiPlatformApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(AiPlatformApplication.class, args);
+    }
+}
+\end{lstlisting}
+
+L'annotation \texttt{@SpringBootApplication} combine trois annotations :
+\begin{itemize}
+    \item \texttt{@Configuration} : Déclare une classe de configuration Spring
+    \item \texttt{@EnableAutoConfiguration} : Active la configuration automatique
+    \item \texttt{@ComponentScan} : Scanne les composants du package
+\end{itemize}
+
+% ============================================================================
+% CHAPITRE 4 : COUCHE INTELLIGENCE ARTIFICIELLE
+% ============================================================================
+\chapter{Couche Intelligence Artificielle}
+
+Ce chapitre détaille le cœur innovant du projet : l'intégration de l'IA générative pour la création de contenu pédagogique.
+
+\section{Architecture de la Couche IA}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        component/.style={draw, rounded corners, minimum width=3cm, minimum height=1.2cm, align=center},
+        api/.style={draw, rounded corners, fill=purple!20, minimum width=2.5cm, minimum height=1cm, align=center},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        % Composants
+        \node[component, fill=primaryblue!30] (agent) at (0,2) {\textbf{AgentIA}\\Orchestrateur};
+        \node[component, fill=secondarygreen!30] (rag) at (-3,0) {\textbf{RAGEngine}\\Recherche sémantique};
+        \node[component, fill=accentorange!30] (groq) at (3,0) {\textbf{GroqClient}\\Client API};
+        
+        % APIs
+        \node[api] (groqapi) at (5,-2) {Groq API\\(LLM)};
+        \node[api] (hfapi) at (1,-2) {HuggingFace\\(Embeddings)};
+        
+        % Flèches
+        \draw[arrow] (agent) -- node[left] {contexte} (rag);
+        \draw[arrow] (agent) -- node[right] {prompt} (groq);
+        \draw[arrow] (rag) -- node[below left] {embed} (groq);
+        \draw[arrow] (groq) -- (groqapi);
+        \draw[arrow] (groq) -- (hfapi);
+        
+        % Annotations
+        \node[below=0.3cm of agent, font=\small\itshape] {Construit les prompts};
+        \node[below=0.3cm of rag, font=\small\itshape] {Stocke les vecteurs};
+        \node[below=0.3cm of groq, font=\small\itshape] {Appels HTTP};
+    \end{tikzpicture}
+    \caption{Architecture de la couche IA}
+    \label{fig:ia-architecture}
+\end{figure}
+
+\section{AgentIA — Orchestrateur Principal}
+
+La classe \texttt{AgentIA} est le chef d'orchestre de la génération de contenu. Elle coordonne les appels au RAG et au LLM.
+
+\subsection{Responsabilités}
+
+\begin{itemize}
+    \item Récupérer le contexte pertinent via le RAGEngine
+    \item Construire des prompts structurés pour le LLM
+    \item Appeler le modèle de langage via GroqClient
+    \item Retourner les réponses brutes pour parsing
+\end{itemize}
+
+\subsection{Méthode generateQuiz()}
+
+\begin{lstlisting}[language=Java, caption=Génération de quiz par l'agent IA]
+@Component
+public class AgentIA {
+    private final GroqClient groqClient;
+    private final RAGEngine ragEngine;
+    
+    public String generateQuiz(Long courseId, String topic, 
+                               String difficulty, int numberOfQuestions) {
+        // 1. Recuperation du contexte via RAG
+        List<String> contextChunks = ragEngine.retrieve(courseId, topic, 3);
+        String context = String.join("\n\n", contextChunks);
+        
+        // 2. Construction du prompt systeme
+        String systemPrompt = """
+            You are an expert educational AI. Generate a quiz with exactly 
+            %d questions at %s difficulty level.
+            
+            Output ONLY a raw JSON array with this structure:
+            [{"type": "MULTIPLE_CHOICE", "statement": "...", 
+              "choices": [...], "correctIndex": 0, "explanation": "..."}]
+            """.formatted(numberOfQuestions, difficulty);
+        
+        // 3. Appel au LLM
+        return groqClient.chat(systemPrompt, "Context:\n" + context);
+    }
+}
+\end{lstlisting}
+
+\begin{notebox}
+Le prompt système impose un format JSON strict pour garantir le parsing ultérieur. Les instructions explicites ("Output ONLY...") réduisent les hallucinations du modèle.
+\end{notebox}
+
+\section{RAGEngine — Recherche Augmentée}
+
+Le RAGEngine implémente le pattern \textit{Retrieval-Augmented Generation} pour enrichir les prompts avec du contexte pertinent.
+
+\subsection{Principe du RAG}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        step/.style={draw, rounded corners, minimum width=2.5cm, minimum height=1cm, align=center},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        % Indexation
+        \node[step, fill=secondarygreen!20] (doc) at (0,3) {Document\\cours};
+        \node[step, fill=secondarygreen!30] (chunk) at (3,3) {Chunking\\500 chars};
+        \node[step, fill=secondarygreen!40] (embed1) at (6,3) {Embedding\\HuggingFace};
+        \node[step, fill=secondarygreen!50] (store) at (9,3) {VectorStore\\HashMap};
+        
+        \draw[arrow] (doc) -- (chunk);
+        \draw[arrow] (chunk) -- (embed1);
+        \draw[arrow] (embed1) -- (store);
+        
+        % Recherche
+        \node[step, fill=primaryblue!20] (query) at (0,0) {Query\\utilisateur};
+        \node[step, fill=primaryblue!30] (embed2) at (3,0) {Embedding\\query};
+        \node[step, fill=primaryblue!40] (sim) at (6,0) {Similarite\\cosinus};
+        \node[step, fill=primaryblue!50] (topk) at (9,0) {Top-K\\resultats};
+        
+        \draw[arrow] (query) -- (embed2);
+        \draw[arrow] (embed2) -- (sim);
+        \draw[arrow] (sim) -- (topk);
+        \draw[arrow, dashed] (store) -- (sim);
+        
+        % Labels
+        \node[above=0.2cm of chunk, font=\bfseries] {INDEXATION};
+        \node[above=0.2cm of embed2, font=\bfseries] {RECHERCHE};
+    \end{tikzpicture}
+    \caption{Pipeline RAG : Indexation et Recherche}
+    \label{fig:rag-pipeline}
+\end{figure}
+
+\subsection{Implémentation du RAGEngine}
+
+\begin{lstlisting}[language=Java, caption=Moteur de recherche vectorielle]
+@Component
+public class RAGEngine {
+    private final GroqClient groqClient;
+    private final Map<Long, List<VectorChunk>> vectorStore = new HashMap<>();
+    
+    // Structure interne
+    private static class VectorChunk {
+        String text;
+        List<Double> embedding;  // 384 dimensions
+    }
+    
+    // Indexation d'un cours
+    public void ingest(Long courseId, String content) {
+        List<String> chunks = splitIntoChunks(content, 500);
+        List<VectorChunk> vectors = new ArrayList<>();
+        
+        for (String chunk : chunks) {
+            VectorChunk vc = new VectorChunk();
+            vc.text = chunk;
+            vc.embedding = groqClient.embed(chunk);
+            vectors.add(vc);
+        }
+        vectorStore.put(courseId, vectors);
+    }
+    
+    // Recherche des K meilleurs chunks
+    public List<String> retrieve(Long courseId, String query, int topK) {
+        List<Double> queryEmbedding = groqClient.embed(query);
+        List<VectorChunk> chunks = vectorStore.get(courseId);
+        
+        return chunks.stream()
+            .sorted((a, b) -> Double.compare(
+                cosineSimilarity(queryEmbedding, b.embedding),
+                cosineSimilarity(queryEmbedding, a.embedding)))
+            .limit(topK)
+            .map(vc -> vc.text)
+            .collect(Collectors.toList());
+    }
+}
+\end{lstlisting}
+
+\subsection{Calcul de la Similarité Cosinus}
+
+La similarité cosinus mesure l'angle entre deux vecteurs dans l'espace des embeddings :
+
+\begin{equation}
+    \text{cosine\_similarity}(\vec{a}, \vec{b}) = \frac{\vec{a} \cdot \vec{b}}{||\vec{a}|| \times ||\vec{b}||} = \frac{\sum_{i=1}^{n} a_i b_i}{\sqrt{\sum_{i=1}^{n} a_i^2} \times \sqrt{\sum_{i=1}^{n} b_i^2}}
+\end{equation}
+
+\begin{lstlisting}[language=Java, caption=Implémentation de la similarité cosinus]
+private double cosineSimilarity(List<Double> v1, List<Double> v2) {
+    double dotProduct = 0.0, normA = 0.0, normB = 0.0;
+    
+    for (int i = 0; i < v1.size(); i++) {
+        dotProduct += v1.get(i) * v2.get(i);
+        normA += Math.pow(v1.get(i), 2);
+        normB += Math.pow(v2.get(i), 2);
+    }
+    
+    return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
+}
+\end{lstlisting}
+
+\section{GroqClient — Client API}
+
+Le GroqClient gère les communications HTTP avec les APIs externes.
+
+\begin{lstlisting}[language=Java, caption=Client API pour LLM et Embeddings]
+@Component
+public class GroqClient {
+    @Value("${ai.groq.api-key}")
+    private String apiKey;
+    
+    @Value("${ai.groq.model}")
+    private String model;
+    
+    private final RestClient groqRestClient;
+    private final RestClient hfRestClient;
+    
+    // Appel au LLM
+    public String chat(String systemMessage, String userMessage) {
+        Map<String, Object> payload = Map.of(
+            "model", model,
+            "messages", List.of(
+                Map.of("role", "system", "content", systemMessage),
+                Map.of("role", "user", "content", userMessage)
+            ),
+            "stream", false
+        );
+        
+        return groqRestClient.post()
+            .uri("/chat/completions")
+            .body(payload)
+            .retrieve()
+            .body(/* parse response */);
+    }
+    
+    // Generation d'embeddings
+    public List<Double> embed(String text) {
+        return hfRestClient.post()
+            .body(Map.of("inputs", text))
+            .retrieve()
+            .body(new ParameterizedTypeReference<>() {});
+    }
+}
+\end{lstlisting}
+
+% ============================================================================
+% CHAPITRE 5 : MODÈLE DE DONNÉES
+% ============================================================================
+\chapter{Modèle de Données}
+
+\section{Diagramme Entité-Relation}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        entity/.style={draw, rectangle, rounded corners, minimum width=2.5cm, minimum height=0.8cm, align=center, fill=primaryblue!20},
+        relation/.style={draw, diamond, aspect=2, fill=accentorange!30, align=center},
+        arrow/.style={->, >=stealth}
+    ]
+        % Entités principales
+        \node[entity] (user) at (0,4) {\textbf{User}};
+        \node[entity] (course) at (6,4) {\textbf{Course}};
+        \node[entity] (enrollment) at (3,2) {Enrollment};
+        \node[entity] (quiz) at (6,1) {\textbf{Quiz}};
+        \node[entity] (question) at (9,1) {Question};
+        \node[entity] (choice) at (12,1) {Choice};
+        \node[entity] (mastery) at (0,1) {StudentMastery};
+        \node[entity] (flashcard) at (9,4) {Flashcard};
+        \node[entity] (resource) at (9,5.5) {Resource};
+        
+        % Relations
+        \draw[arrow] (user) -- node[above] {1:N} (enrollment);
+        \draw[arrow] (course) -- node[above] {1:N} (enrollment);
+        \draw[arrow] (course) -- node[right] {1:N} (quiz);
+        \draw[arrow] (quiz) -- node[above] {1:N} (question);
+        \draw[arrow] (question) -- node[above] {1:N} (choice);
+        \draw[arrow] (user) -- node[left] {1:N} (mastery);
+        \draw[arrow] (course) -- node[above] {1:N} (flashcard);
+        \draw[arrow] (course) -- node[above] {1:N} (resource);
+        \draw[arrow] (user) -- node[above, sloped] {teacher} (course);
+    \end{tikzpicture}
+    \caption{Diagramme entité-relation simplifié}
+    \label{fig:er-diagram}
+\end{figure}
+
+\section{Entités Principales}
+
+\subsection{User — Utilisateur}
+
+\begin{lstlisting}[language=Java, caption=Entité User]
+@Entity
+public class User {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(unique = true, nullable = false)
+    private String username;
+    
+    private String password;  // BCrypt
+    
+    @Enumerated(EnumType.STRING)
+    private Role role;  // ROLE_ADMIN, ROLE_TEACHER, ROLE_STUDENT
+    
+    private String email;
+    private String fullName;
+    private LocalDateTime createdAt;
+}
+\end{lstlisting}
+
+\subsection{Course — Cours}
+
+\begin{lstlisting}[language=Java, caption=Entité Course]
+@Entity
+public class Course {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    private String title;
+    
+    @Column(columnDefinition = "TEXT")
+    private String content;  // Markdown
+    
+    private boolean published;
+    
+    @ManyToOne
+    private User teacher;
+    
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
+    private List<Flashcard> flashcards;
+    
+    @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
+    private List<Resource> resources;
+}
+\end{lstlisting}
+
+\subsection{Quiz — Évaluation}
+
+\begin{lstlisting}[language=Java, caption=Entité Quiz avec relations]
+@Entity
+public class Quiz {
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @ManyToOne
+    private Course course;
+    
+    @ManyToOne
+    private User student;
+    
+    private String level;  // EASY, MEDIUM, HARD
+    private Integer duration;
+    private Double score;
+    private LocalDateTime createdAt;
+    
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL)
+    private List<Question> questions;
+}
+\end{lstlisting}
+
+\section{Gestion des Rôles}
+
+Le système définit trois rôles avec des permissions distinctes :
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|p{10cm}|}
+        \hline
+        \textbf{Rôle} & \textbf{Permissions} \\
+        \hline
+        \hline
+        ROLE\_ADMIN & Gestion complète : utilisateurs, cours, inscriptions, logs \\
+        \hline
+        ROLE\_TEACHER & Création de cours, gestion des étudiants inscrits, analytics \\
+        \hline
+        ROLE\_STUDENT & Consultation des cours, génération de quiz, progression \\
+        \hline
+    \end{tabular}
+    \caption{Matrice des rôles}
+    \label{tab:roles}
+\end{table}
+
+% ============================================================================
+% CHAPITRE 6 : COUCHE SERVICES
+% ============================================================================
+\chapter{Couche Services et Logique Métier}
+
+\section{Architecture des Services}
+
+Les services encapsulent toute la logique métier de l'application. Ils sont injectés dans les contrôleurs via le constructeur.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        service/.style={draw, rounded corners, minimum width=3cm, minimum height=0.8cm, align=center, fill=primaryblue!20},
+        repo/.style={draw, rounded corners, minimum width=2.5cm, minimum height=0.6cm, align=center, fill=secondarygreen!20},
+        arrow/.style={->, >=stealth}
+    ]
+        % Services
+        \node[service] (quiz) at (0,2) {QuizService};
+        \node[service] (course) at (4,2) {CourseService};
+        \node[service] (user) at (8,2) {UserService};
+        \node[service] (enroll) at (0,0) {EnrollmentService};
+        \node[service] (mastery) at (4,0) {MasteryService};
+        \node[service] (chat) at (8,0) {AIChatService};
+        
+        % Repositories
+        \node[repo] (quizr) at (0,-1.5) {QuizRepository};
+        \node[repo] (courser) at (4,-1.5) {CourseRepository};
+        \node[repo] (userr) at (8,-1.5) {UserRepository};
+        
+        % Liens
+        \draw[arrow] (quiz) -- (quizr);
+        \draw[arrow] (course) -- (courser);
+        \draw[arrow] (user) -- (userr);
+    \end{tikzpicture}
+    \caption{Services et leurs repositories}
+    \label{fig:services}
+\end{figure}
+
+\section{QuizService — Service Principal}
+
+Le \texttt{QuizService} orchestre la génération et la correction des quiz.
+
+\subsection{Génération de Quiz}
+
+\begin{lstlisting}[language=Java, caption=Génération de quiz avec difficulté adaptative]
+@Service
+public class QuizService {
+    private final QuizRepository quizRepository;
+    private final AgentIA agentIA;
+    private final EnrollmentService enrollmentService;
+    private final ApplicationEventPublisher eventPublisher;
+    
+    public Quiz generateQuiz(Long courseId, Long studentId) {
+        Course course = courseRepository.findById(courseId).orElseThrow();
+        User student = userRepository.findById(studentId).orElseThrow();
+        
+        // 1. Calcul de la difficulte adaptative
+        String difficulty = calculateAdaptiveDifficulty(student, course);
+        
+        // 2. Calcul du nombre de questions
+        int numQuestions = calculateQuestionCount(course.getContent());
+        
+        // 3. Appel a l'agent IA
+        String jsonResponse = agentIA.generateQuiz(
+            courseId, course.getTitle(), difficulty, numQuestions);
+        
+        // 4. Parsing et creation des entites
+        List<QuestionDTO> dtos = parseJsonResponse(jsonResponse);
+        
+        // 5. Construction du quiz
+        Quiz quiz = new Quiz();
+        quiz.setCourse(course);
+        quiz.setStudent(student);
+        quiz.setLevel(difficulty);
+        quiz.setCreatedAt(LocalDateTime.now());
+        
+        for (QuestionDTO dto : dtos) {
+            Question q = createQuestionFromDTO(dto, quiz);
+            quiz.getQuestions().add(q);
+        }
+        
+        return quizRepository.save(quiz);
+    }
+}
+\end{lstlisting}
+
+\section{Logique de Difficulté Adaptative}
+
+L'algorithme d'adaptation analyse l'historique de l'étudiant pour ajuster la difficulté :
+
+\begin{lstlisting}[language=Java, caption=Algorithme de difficulté adaptative]
+private String calculateAdaptiveDifficulty(User student, Course course) {
+    List<Quiz> pastQuizzes = quizRepository.findByStudentAndCourse(student, course);
+    
+    double averageScore = pastQuizzes.stream()
+        .filter(q -> q.getScore() != null)
+        .mapToDouble(Quiz::getScore)
+        .average()
+        .orElse(-1.0);
+    
+    if (averageScore < 0) {
+        return "MEDIUM";  // Premier quiz
+    } else if (averageScore >= 80.0) {
+        return "HARD";    // Etudiant performant
+    } else if (averageScore < 50.0) {
+        return "EASY";    // Difficultes detectees
+    } else {
+        return "MEDIUM";  // Niveau intermediaire
+    }
+}
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        decision/.style={draw, diamond, aspect=2, fill=accentorange!30, align=center},
+        process/.style={draw, rounded corners, fill=primaryblue!20, align=center, minimum width=2cm},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        \node[process] (start) at (0,0) {Historique\\étudiant};
+        \node[decision] (check1) at (4,0) {Score\\moyen ?};
+        \node[process] (hard) at (8,1.5) {HARD};
+        \node[process] (medium) at (8,0) {MEDIUM};
+        \node[process] (easy) at (8,-1.5) {EASY};
+        
+        \draw[arrow] (start) -- (check1);
+        \draw[arrow] (check1) -- node[above] {$\geq 80\%$} (hard);
+        \draw[arrow] (check1) -- node[above] {50-80\%} (medium);
+        \draw[arrow] (check1) -- node[below] {$< 50\%$} (easy);
+    \end{tikzpicture}
+    \caption{Algorithme de sélection de difficulté}
+    \label{fig:difficulty-algo}
+\end{figure}
+
+\section{Système d'Événements}
+
+Le projet utilise les événements Spring pour découpler les traitements :
+
+\begin{lstlisting}[language=Java, caption=Publication et écoute d'événements]
+// Publication (QuizService)
+public void submitQuiz(Long quizId, List<String> answers) {
+    Quiz quiz = quizRepository.findById(quizId).orElseThrow();
+    double score = calculateScore(quiz, answers);
+    quiz.setScore(score);
+    quizRepository.save(quiz);
+    
+    // Publication de l'evenement
+    eventPublisher.publishEvent(new QuizCompletedEvent(this, quiz));
+}
+
+// Ecoute asynchrone (AIEventListener)
+@Component
+public class AIEventListener {
+    @Async
+    @EventListener
+    public void handleQuizCompleted(QuizCompletedEvent event) {
+        feedbackAgent.generateFeedback(event);
+        masteryAgent.updateStudentModel(event);
+    }
+}
+\end{lstlisting}
+
+% ============================================================================
+% CHAPITRE 7 : SÉCURITÉ
+% ============================================================================
+\chapter{Sécurité et Authentification}
+
+\section{Configuration Spring Security}
+
+\begin{lstlisting}[language=Java, caption=Configuration de la sécurité]
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+public class SecurityConfig {
+    
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) 
+            throws Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/css/**", "/js/**", "/register", "/login")
+                    .permitAll()
+                .requestMatchers("/admin/**").hasAuthority("ROLE_ADMIN")
+                .requestMatchers("/teacher/**").hasAuthority("ROLE_TEACHER")
+                .requestMatchers("/student/**", "/quiz/**")
+                    .hasAuthority("ROLE_STUDENT")
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .loginPage("/login")
+                .successHandler(customSuccessHandler)
+                .permitAll()
+            )
+            .logout(logout -> logout
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login?logout")
+            );
+        
+        return http.build();
+    }
+    
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+\end{lstlisting}
+
+\section{Matrice des Autorisations}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \textbf{Route} & \textbf{ADMIN} & \textbf{TEACHER} & \textbf{STUDENT} \\
+        \hline
+        \hline
+        \texttt{/admin/**} & \ding{51} & \ding{55} & \ding{55} \\
+        \hline
+        \texttt{/teacher/**} & \ding{55} & \ding{51} & \ding{55} \\
+        \hline
+        \texttt{/student/**} & \ding{55} & \ding{55} & \ding{51} \\
+        \hline
+        \texttt{/quiz/**} & \ding{55} & \ding{55} & \ding{51} \\
+        \hline
+        \texttt{/course/*/discussions} & \ding{55} & \ding{51} & \ding{51} \\
+        \hline
+        \texttt{/api/chat/**} & \ding{55} & \ding{51} & \ding{51} \\
+        \hline
+    \end{tabular}
+    \caption{Matrice des autorisations par rôle}
+    \label{tab:auth-matrix}
+\end{table}
+
+% ============================================================================
+% CHAPITRE 8 : INTERFACE UTILISATEUR
+% ============================================================================
+\chapter{Interface Utilisateur}
+
+\section{Architecture Frontend}
+
+Le frontend utilise Thymeleaf comme moteur de templates, avec Tailwind CSS pour le styling.
+
+\subsection{Layout Principal}
+
+\begin{lstlisting}[language=HTML, caption=Structure du template de base]
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- Navbar avec gestion des roles -->
+    <nav class="navbar sticky top-0 z-50">
+        <a th:href="@{/admin/dashboard}" 
+           sec:authorize="hasRole('ADMIN')">Dashboard</a>
+        <a th:href="@{/teacher/courses}" 
+           sec:authorize="hasRole('TEACHER')">Mes Cours</a>
+        <a th:href="@{/student/courses}" 
+           sec:authorize="hasRole('STUDENT')">Parcourir</a>
+    </nav>
+    
+    <!-- Contenu dynamique -->
+    <main>
+        <div layout:fragment="content"></div>
+    </main>
+</body>
+</html>
+\end{lstlisting}
+
+\section{Fonctionnalités Clés de l'Interface}
+
+\begin{enumerate}
+    \item \textbf{Génération de Quiz} : Bouton déclenchant l'appel IA avec indicateur de chargement
+    \item \textbf{Chat IA} : Widget flottant avec conversation contextuelle
+    \item \textbf{Flashcards} : Interface de révision interactive
+    \item \textbf{Roadmap} : Diagramme Mermaid généré par IA
+    \item \textbf{Dark Mode} : Basculement via \texttt{Ctrl+Shift+D}
+\end{enumerate}
+
+% ============================================================================
+% CHAPITRE 9 : DÉPLOIEMENT
+% ============================================================================
+\chapter{Déploiement}
+
+\section{Docker}
+
+\begin{lstlisting}[caption=Dockerfile]
+FROM eclipse-temurin:17-jdk-alpine AS build
+WORKDIR /app
+COPY . .
+RUN ./mvnw package -DskipTests
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+\end{lstlisting}
+
+\section{Docker Compose}
+
+\begin{lstlisting}[language=YAML, caption=compose.yaml]
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/platform
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    depends_on:
+      - db
+  
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=platform
+      - POSTGRES_PASSWORD=secret
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+\end{lstlisting}
+
+% ============================================================================
+% CHAPITRE 10 : PATRONS DE CONCEPTION
+% ============================================================================
+\chapter{Patrons de Conception}
+
+\section{Patterns Identifiés}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|p{6cm}|}
+        \hline
+        \textbf{Pattern} & \textbf{Utilisation} & \textbf{Classes concernées} \\
+        \hline
+        \hline
+        Repository & Accès données & CourseRepository, UserRepository, etc. \\
+        \hline
+        Service Layer & Logique métier & QuizService, CourseService, etc. \\
+        \hline
+        Observer & Événements & QuizCompletedEvent, AIEventListener \\
+        \hline
+        Strategy & Difficulté & EASY, MEDIUM, HARD dans QuizService \\
+        \hline
+        DTO & Transfert & QuestionStats, StudentRiskProfile \\
+        \hline
+        Dependency Injection & Découplage & Tous les composants Spring \\
+        \hline
+    \end{tabular}
+    \caption{Patrons de conception utilisés}
+    \label{tab:patterns}
+\end{table}
+
+\section{Injection de Dépendances}
+
+Toutes les dépendances sont injectées par constructeur (recommandation Spring) :
+
+\begin{lstlisting}[language=Java, caption=Injection par constructeur]
+@Service
+public class QuizService {
+    private final QuizRepository quizRepository;
+    private final AgentIA agentIA;
+    
+    // Injection par constructeur - champs final
+    public QuizService(QuizRepository quizRepository, AgentIA agentIA) {
+        this.quizRepository = quizRepository;
+        this.agentIA = agentIA;
+    }
+}
+\end{lstlisting}
+
+Cette approche garantit :
+\begin{itemize}
+    \item \textbf{Immutabilité} : Champs \texttt{final}
+    \item \textbf{Testabilité} : Facile à mocker
+    \item \textbf{Explicite} : Dépendances visibles
+\end{itemize}
+
+% ============================================================================
+% CHAPITRE 11 : CONCLUSION
+% ============================================================================
+\chapter{Conclusion}
+
+\section{Bilan Technique}
+
+Ce projet démontre l'intégration réussie de technologies modernes d'IA dans une application web éducative :
+
+\begin{itemize}
+    \item Architecture Spring Boot robuste et modulaire
+    \item Intégration LLM via API REST (Groq)
+    \item Système RAG fonctionnel avec recherche sémantique
+    \item Apprentissage adaptatif basé sur les performances
+    \item Sécurité complète avec gestion des rôles
+\end{itemize}
+
+\section{Améliorations Possibles}
+
+\begin{enumerate}
+    \item \textbf{Vector Store persistant} : Remplacer le HashMap par ChromaDB ou Pinecone
+    \item \textbf{Cache LLM} : Ajouter Redis pour les réponses fréquentes
+    \item \textbf{Métriques avancées} : Intégrer Prometheus/Grafana
+    \item \textbf{Tests automatisés} : Augmenter la couverture avec JUnit 5
+    \item \textbf{Microservices} : Découper en services indépendants
+\end{enumerate}
+
+\section{Compétences Démontrées}
+
+Ce projet illustre la maîtrise de :
+\begin{itemize}
+    \item Développement backend avec Spring Boot 3
+    \item Intégration d'APIs IA (LLM, Embeddings)
+    \item Conception orientée objet et patterns
+    \item Sécurité applicative avec Spring Security
+    \item Persistance avec JPA/Hibernate
+    \item Containerisation avec Docker
+\end{itemize}
+
+\vspace{2cm}
+
+\begin{center}
+    \textit{--- Fin du rapport ---}
+\end{center}
+
+\end{document}

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>My Profile</title>
+    <style>
+        /* Role-specific color schemes */
+        .role-admin {
+            --role-color: #64748b;
+            --role-color-light: #cbd5e1;
+            --role-color-dark: #475569;
+        }
+
+        .role-teacher {
+            --role-color: #10b981;
+            --role-color-light: #d1fae5;
+            --role-color-dark: #059669;
+        }
+
+        .role-student {
+            --role-color: #8b5cf6;
+            --role-color-light: #ede9fe;
+            --role-color-dark: #7c3aed;
+        }
+
+        .avatar-circle {
+            background: linear-gradient(135deg, var(--role-color), var(--role-color-dark));
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--role-color-light), #ffffff);
+            border-left: 4px solid var(--role-color);
+        }
+
+        .dark .stat-card {
+            background: linear-gradient(135deg, var(--role-color-dark), #1e293b);
+            /* slate-800 */
+            border-left: 4px solid var(--role-color-light);
+        }
+
+        .btn-role {
+            background-color: var(--role-color);
+            color: white;
+        }
+
+        .btn-role:hover {
+            background-color: var(--role-color-dark);
+        }
+
+        .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+            th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'role-admin' : (user.role.name() == 'ROLE_TEACHER' ? 'role-teacher' : 'role-student')}">
+
+            <!-- Success/Error Messages -->
+            <div th:if="${success}"
+                class="mb-6 p-4 bg-green-50 dark:bg-green-900/30 border-l-4 border-green-500 text-green-700 dark:text-green-300 rounded-lg">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span th:text="${success}">Success message</span>
+                </div>
+            </div>
+
+            <div th:if="${error}"
+                class="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 text-red-700 dark:text-red-300 rounded-lg">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span th:text="${error}">Error message</span>
+                </div>
+            </div>
+
+            <!-- Profile Header -->
+            <div
+                class="bg-white dark:bg-slate-800 shadow-xl rounded-2xl overflow-hidden mb-8 border border-gray-200 dark:border-slate-700">
+                <div class="bg-gradient-to-r from-gray-50 to-white dark:from-slate-700 dark:to-slate-800 px-6 py-8">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+                        <!-- Avatar -->
+                        <div class="avatar-circle shadow-lg">
+                            <span th:text="${#strings.substring(user.username, 0, 1).toUpperCase()}">U</span>
+                        </div>
+
+                        <!-- User Info -->
+                        <div class="flex-1 text-center md:text-left">
+                            <h1 class="text-3xl font-bold text-gray-900 dark:text-white"
+                                th:text="${user.fullName ?: user.username}">
+                                User Name</h1>
+                            <p class="text-gray-600 dark:text-gray-400 mt-1">@<span
+                                    th:text="${user.username}">username</span></p>
+                            <div class="mt-3 flex flex-wrap gap-2 justify-center md:justify-start">
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold"
+                                    th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'bg-slate-100 text-slate-800 dark:bg-slate-900 dark:text-slate-200' : (user.role.name() == 'ROLE_TEACHER' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200' : 'bg-violet-100 text-violet-800 dark:bg-violet-900 dark:text-violet-200')}"
+                                    th:text="${#strings.replace(user.role.name(), 'ROLE_', '')}">
+                                    ROLE
+                                </span>
+                                <span
+                                    class="px-3 py-1 bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-gray-300 rounded-full text-sm">
+                                    Member since <span th:text="${#temporals.format(stats.memberSince, 'MMM yyyy')}">Jan
+                                        2024</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <!-- Achievements Section -->
+            <div class="mb-8 animate-fade-in-up">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center">
+                    <span class="mr-2">🏆</span> Achievements
+                </h3>
+
+                <!-- Earned Badges -->
+                <div th:if="${not #lists.isEmpty(achievements)}"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div th:each="achievement : ${achievements}"
+                        class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-yellow-200 dark:border-yellow-900 shadow-sm flex items-center space-x-3 transform hover:scale-105 transition-transform duration-200">
+                        <div class="text-4xl filter drop-shadow-md" th:text="${achievement.icon}">🏆</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 dark:text-white text-sm"
+                                th:text="${#strings.replace(achievement.badgeName, '_', ' ')}">Badge Name</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400" th:text="${achievement.description}">
+                                Description</p>
+                            <p class="text-[10px] text-gray-400 mt-1"
+                                th:text="${#temporals.format(achievement.earnedAt, 'dd MMM yyyy')}">Date</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State (Locked Badges Preview) -->
+                <div th:if="${#lists.isEmpty(achievements)}"
+                    class="bg-gray-50 dark:bg-slate-800/50 rounded-xl p-8 border-2 border-dashed border-gray-200 dark:border-slate-700 text-center">
+                    <div class="flex justify-center space-x-4 mb-4 opacity-50 grayscale">
+                        <div class="text-4xl">🎯</div> <!-- Quiz Master -->
+                        <div class="text-4xl">📚</div> <!-- Dedicated Learner -->
+                        <div class="text-4xl">🔥</div> <!-- Streak Master -->
+                    </div>
+                    <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Achievements Yet</h4>
+                    <p class="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+                        Start your journey by completing courses and acing quizzes! Your badges will appear here once
+                        unlocked.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Admin Stats -->
+                <div th:if="${user.role.name() == 'ROLE_ADMIN'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-slate-300">Total Users</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.totalUsers}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-slate-400 dark:text-slate-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div th:if="${user.role.name() == 'ROLE_ADMIN'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-slate-300">Total Courses</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.totalCourses}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-slate-400 dark:text-slate-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div th:if="${user.role.name() == 'ROLE_ADMIN'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-slate-300">Total Quizzes</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.totalQuizzes}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-slate-400 dark:text-slate-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Teacher Stats -->
+                <div th:if="${user.role.name() == 'ROLE_TEACHER'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-emerald-200">Courses Created</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.coursesCreated}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-emerald-400 dark:text-emerald-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div th:if="${user.role.name() == 'ROLE_TEACHER'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-emerald-200">Students Taught</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.totalStudents}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-emerald-400 dark:text-emerald-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div th:if="${user.role.name() == 'ROLE_TEACHER'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-emerald-200">Avg Quiz Score</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"><span
+                                    th:text="${stats.averageScore}">0</span>%</p>
+                        </div>
+                        <svg class="w-12 h-12 text-emerald-400 dark:text-emerald-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Student Stats -->
+                <div th:if="${user.role.name() == 'ROLE_STUDENT'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-violet-200">Courses Enrolled</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.coursesEnrolled}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-violet-400 dark:text-violet-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div th:if="${user.role.name() == 'ROLE_STUDENT'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-violet-200">Quizzes Taken</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"
+                                th:text="${stats.quizzesTaken}">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-violet-400 dark:text-violet-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div th:if="${user.role.name() == 'ROLE_STUDENT'}" class="stat-card p-6 rounded-xl shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600 dark:text-violet-200">Average Score</p>
+                            <p class="text-3xl font-bold text-gray-900 dark:text-white mt-2"><span
+                                    th:text="${stats.averageScore}">0</span>%</p>
+                        </div>
+                        <svg class="w-12 h-12 text-violet-400 dark:text-violet-300" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Profile Information Form -->
+                <div
+                    class="bg-white dark:bg-slate-800 shadow-xl rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700">
+                    <div class="px-6 py-5 border-b border-gray-200 dark:border-slate-700">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Profile Information</h3>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Update your personal details</p>
+                    </div>
+                    <form th:action="@{/profile/update}" method="post" class="p-6 space-y-6">
+                        <div>
+                            <label for="fullName"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full
+                                Name</label>
+                            <input type="text" name="fullName" id="fullName" th:value="${user.fullName}"
+                                placeholder="Enter your full name"
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
+                                th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'focus:ring-slate-500' : (user.role.name() == 'ROLE_TEACHER' ? 'focus:ring-emerald-500' : 'focus:ring-violet-500')}">
+                        </div>
+
+                        <div>
+                            <label for="email"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email
+                                Address</label>
+                            <input type="email" name="email" id="email" th:value="${user.email}"
+                                placeholder="your.email@example.com"
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
+                                th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'focus:ring-slate-500' : (user.role.name() == 'ROLE_TEACHER' ? 'focus:ring-emerald-500' : 'focus:ring-violet-500')}">
+                        </div>
+
+                        <div>
+                            <label for="username"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                            <input type="text" name="username" id="username" th:value="${user.username}" required
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
+                                th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'focus:ring-slate-500' : (user.role.name() == 'ROLE_TEACHER' ? 'focus:ring-emerald-500' : 'focus:ring-violet-500')}">
+                            <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">⚠️ Changing username will require
+                                re-login</p>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full btn-role py-3 px-6 rounded-lg font-semibold shadow-lg hover:shadow-xl transform transition hover:scale-105">
+                            Save Changes
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Password Change Form -->
+                <div
+                    class="bg-white dark:bg-slate-800 shadow-xl rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700">
+                    <div class="px-6 py-5 border-b border-gray-200 dark:border-slate-700">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Change Password</h3>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Ensure your account stays secure</p>
+                    </div>
+                    <form th:action="@{/profile/change-password}" method="post" class="p-6 space-y-6" id="passwordForm">
+                        <div>
+                            <label for="currentPassword"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Current
+                                Password</label>
+                            <input type="password" name="currentPassword" id="currentPassword" required
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
+                                th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'focus:ring-slate-500' : (user.role.name() == 'ROLE_TEACHER' ? 'focus:ring-emerald-500' : 'focus:ring-violet-500')}">
+                        </div>
+
+                        <div>
+                            <label for="newPassword"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">New
+                                Password</label>
+                            <input type="password" name="newPassword" id="newPassword" required minlength="6"
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
+                                th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'focus:ring-slate-500' : (user.role.name() == 'ROLE_TEACHER' ? 'focus:ring-emerald-500' : 'focus:ring-violet-500')}">
+                            <div class="mt-2 password-strength bg-gray-200 dark:bg-slate-600" id="strengthBar"></div>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400" id="strengthText">Minimum 6
+                                characters</p>
+                        </div>
+
+                        <div>
+                            <label for="confirmPassword"
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Confirm
+                                New Password</label>
+                            <input type="password" name="confirmPassword" id="confirmPassword" required
+                                class="w-full px-4 py-3 border border-gray-300 dark:border-slate-600 dark:bg-slate-700 dark:text-white rounded-lg focus:ring-2 focus:ring-opacity-50 focus:border-transparent transition"
+                                th:classappend="${user.role.name() == 'ROLE_ADMIN' ? 'focus:ring-slate-500' : (user.role.name() == 'ROLE_TEACHER' ? 'focus:ring-emerald-500' : 'focus:ring-violet-500')}">
+                        </div>
+
+                        <button type="submit"
+                            class="w-full btn-role py-3 px-6 rounded-lg font-semibold shadow-lg hover:shadow-xl transform transition hover:scale-105">
+                            Update Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password strength indicator
+        document.getElementById('newPassword')?.addEventListener('input', function (e) {
+            const password = e.target.value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z\d]/.test(password)) strength++;
+
+            const colors = ['#ef4444', '#f59e0b', '#eab308', '#84cc16', '#22c55e'];
+            const texts = ['Weak', 'Fair', 'Good', 'Strong', 'Very Strong'];
+
+            strengthBar.style.width = (strength * 20) + '%';
+            strengthBar.style.backgroundColor = colors[strength - 1] || '#e5e7eb';
+            strengthText.textContent = strength > 0 ? texts[strength - 1] : 'Minimum 6 characters';
+        });
+
+        // Password confirmation validation
+        document.getElementById('passwordForm')?.addEventListener('submit', function (e) {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                e.preventDefault();
+                alert('New passwords do not match!');
+            }
+        });
+    </script>
+</body>
+
+</html>

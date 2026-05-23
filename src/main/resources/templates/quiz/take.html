@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Take Quiz</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-4xl mx-auto">
+            <div
+                class="bg-white dark:bg-slate-800 shadow sm:rounded-lg overflow-hidden border border-gray-200 dark:border-slate-700">
+                <div class="bg-white dark:bg-slate-800 shadow overflow-hidden sm:rounded-lg mb-6">
+                    <div
+                        class="px-4 py-5 sm:px-6 flex justify-between items-center border-b border-gray-200 dark:border-slate-700">
+                        <div>
+                            <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white"
+                                th:text="${'Quiz: ' + quiz.course.title}">Quiz</h3>
+                            <p class="mt-1 max-w-2xl text-sm text-gray-500 dark:text-gray-400"
+                                th:text="${'Level: ' + quiz.level}">Level
+                            </p>
+                        </div>
+                        <div class="text-xl font-bold text-red-600 dark:text-red-400">
+                            Time Left: <span id="timer">00:00</span>
+                        </div>
+                    </div>
+
+                    <form th:action="@{/quiz/{id}/submit(id=${quiz.id})}" method="post" id="quizForm"
+                        class="px-4 py-5 sm:p-6">
+                        <!-- Pass duration for JS to init -->
+                        <input type="hidden" id="durationMinutes" th:value="${quiz.duration}">
+                        <div th:each="question, qStat : ${quiz.questions}"
+                            class="bg-gray-50 dark:bg-slate-700 p-6 rounded-lg border border-gray-200 dark:border-slate-600 mb-6 last:mb-0">
+                            <div class="flex items-start">
+                                <span
+                                    class="flex-shrink-0 h-8 w-8 rounded-full bg-indigo-600 dark:bg-indigo-500 text-white flex items-center justify-center font-bold mr-4"
+                                    th:text="${qStat.count}">1</span>
+                                <div class="w-full">
+                                    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4"
+                                        th:text="${question.statement}">
+                                        Question?</h3>
+
+                                    <div class="space-y-3">
+                                        <!-- Multiple Choice -->
+                                        <!-- Use string comparison for safety and utilize th:block for logic grouping -->
+                                        <th:block th:if="${question.type.name() == 'MULTIPLE_CHOICE'}">
+                                            <div th:each="choice, cStat : ${question.choices}"
+                                                class="flex items-center">
+                                                <input th:id="${'q' + qStat.index + 'c' + cStat.index}"
+                                                    th:name="${'q' + qStat.index}" th:value="${cStat.index}"
+                                                    type="radio"
+                                                    class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 dark:border-gray-500 dark:bg-slate-600">
+                                                <label th:for="${'q' + qStat.index + 'c' + cStat.index}"
+                                                    class="ml-3 block text-sm font-medium text-gray-700 dark:text-gray-300"
+                                                    th:text="${choice.text}">
+                                                    Option
+                                                </label>
+                                            </div>
+                                        </th:block>
+
+                                        <!-- True / False -->
+                                        <div th:if="${question.type.name() == 'TRUE_FALSE'}" class="flex space-x-6">
+                                            <div class="flex items-center">
+                                                <input th:id="${'q' + qStat.index + 't'}" th:name="${'q' + qStat.index}"
+                                                    value="0" type="radio"
+                                                    class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 dark:border-gray-500 dark:bg-slate-600">
+                                                <label th:for="${'q' + qStat.index + 't'}"
+                                                    class="ml-3 block text-sm font-medium text-gray-700 dark:text-gray-300">True</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input th:id="${'q' + qStat.index + 'f'}" th:name="${'q' + qStat.index}"
+                                                    value="1" type="radio"
+                                                    class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 dark:border-gray-500 dark:bg-slate-600">
+                                                <label th:for="${'q' + qStat.index + 'f'}"
+                                                    class="ml-3 block text-sm font-medium text-gray-700 dark:text-gray-300">False</label>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <button type="submit"
+                                class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+                                Submit Answers
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <script layout:fragment="script">
+            document.addEventListener('DOMContentLoaded', function () {
+                var durationInput = document.getElementById('durationMinutes');
+                var duration = parseInt(durationInput.value) || 10;
+                var timeInSeconds = duration * 60;
+                var display = document.getElementById('timer');
+
+                function startTimer() {
+                    var timer = timeInSeconds, minutes, seconds;
+                    var interval = setInterval(function () {
+                        minutes = parseInt(timer / 60, 10)
+                        seconds = parseInt(timer % 60, 10);
+
+                        minutes = minutes < 10 ? "0" + minutes : minutes;
+                        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                        display.textContent = minutes + ":" + seconds;
+
+                        if (--timer < 0) {
+                            clearInterval(interval);
+                            alert("Time's up! Submitting quiz...");
+                            document.getElementById('quizForm').submit();
+                        }
+                    }, 1000);
+                }
+
+                startTimer();
+            });
+        </script>
+    </div>
+</body>
+
+</html>

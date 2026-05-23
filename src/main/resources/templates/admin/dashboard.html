@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-4xl font-bold text-slate-900 dark:text-white">Admin Dashboard</h1>
+                <p class="mt-2 text-slate-600 dark:text-slate-400">Platform management and statistics</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Users Card -->
+                <div
+                    class="bg-gradient-to-br from-slate-500 to-slate-700 dark:from-slate-700 dark:to-slate-900 overflow-hidden shadow-lg rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-white/20 backdrop-blur-sm rounded-lg p-3">
+                                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-slate-200 truncate">Total Users</dt>
+                                    <dd class="text-4xl font-bold text-white" th:text="${totalUsers}">--</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 px-6 py-3">
+                        <a th:href="@{/admin/users}"
+                            class="text-sm font-medium text-white hover:text-slate-200 flex items-center">
+                            Manage Users
+                            <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Courses Card -->
+                <div
+                    class="bg-gradient-to-br from-blue-500 to-indigo-600 dark:from-blue-700 dark:to-indigo-800 overflow-hidden shadow-lg rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-white/20 backdrop-blur-sm rounded-lg p-3">
+                                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-blue-100 truncate">Total Courses</dt>
+                                    <dd class="text-4xl font-bold text-white" th:text="${totalCourses}">--</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-700/50 px-6 py-3">
+                        <a th:href="@{/admin/courses}"
+                            class="text-sm font-medium text-white hover:text-blue-100 flex items-center">
+                            Manage Courses
+                            <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quizzes Card -->
+                <div
+                    class="bg-gradient-to-br from-purple-500 to-pink-600 dark:from-purple-700 dark:to-pink-800 overflow-hidden shadow-lg rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-white/20 backdrop-blur-sm rounded-lg p-3">
+                                <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                </svg>
+                            </div>
+                            <div class="ml-5 w-0 flex-1">
+                                <dl>
+                                    <dt class="text-sm font-medium text-purple-100 truncate">Total Quizzes</dt>
+                                    <dd class="text-4xl font-bold text-white" th:text="${totalQuizzes}">--</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-pink-700/50 px-6 py-3">
+                        <a th:href="@{/admin/enrollments}"
+                            class="text-sm font-medium text-white hover:text-purple-100 flex items-center">
+                            View Enrollments
+                            <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div
+                class="bg-white dark:bg-slate-800 shadow-lg rounded-xl overflow-hidden border border-gray-200 dark:border-slate-700">
+                <div class="px-6 py-5 border-b border-gray-200 dark:border-slate-700">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white">Quick Actions</h3>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Common administrative tasks</p>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <a th:href="@{/admin/users}"
+                            class="flex items-center p-4 bg-slate-50 dark:bg-slate-700 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-lg transition-colors border-2 border-transparent hover:border-slate-300 dark:hover:border-slate-500">
+                            <svg class="h-6 w-6 text-slate-600 dark:text-slate-300 mr-3" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                            <div>
+                                <div class="font-medium text-gray-900 dark:text-white">User Management</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">View and manage all users</div>
+                            </div>
+                        </a>
+
+                        <a th:href="@{/admin/courses}"
+                            class="flex items-center p-4 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-lg transition-colors border-2 border-transparent hover:border-indigo-300 dark:hover:border-indigo-700">
+                            <svg class="h-6 w-6 text-indigo-600 dark:text-indigo-400 mr-3" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                            <div>
+                                <div class="font-medium text-gray-900 dark:text-white">Course Management</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Oversee all platform courses</div>
+                            </div>
+                        </a>
+
+                        <a th:href="@{/admin/enrollments}"
+                            class="flex items-center p-4 bg-purple-50 dark:bg-purple-900/30 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-lg transition-colors border-2 border-transparent hover:border-purple-300 dark:hover:border-purple-700">
+                            <svg class="h-6 w-6 text-purple-600 dark:text-purple-400 mr-3" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                            </svg>
+                            <div>
+                                <div class="font-medium text-gray-900 dark:text-white">Enrollments</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">Track student progress</div>
+                            </div>
+                        </a>
+
+                        <a th:href="@{/admin/logs}"
+                            class="flex items-center p-4 bg-yellow-50 dark:bg-yellow-900/30 hover:bg-yellow-100 dark:hover:bg-yellow-900/50 rounded-lg transition-colors border-2 border-transparent hover:border-yellow-300 dark:hover:border-yellow-700">
+                            <svg class="h-6 w-6 text-yellow-600 dark:text-yellow-400 mr-3" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <div>
+                                <div class="font-medium text-gray-900 dark:text-white">Connection Logs</div>
+                                <div class="text-sm text-gray-500 dark:text-gray-400">View user login history</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

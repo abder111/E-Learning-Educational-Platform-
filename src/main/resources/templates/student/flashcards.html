@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Flashcards</title>
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        .perspective {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-slate-900">
+    <div layout:fragment="content">
+        <div class="max-w-2xl mx-auto py-12 px-4">
+
+            <div class="mb-8 text-center">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Study Flashcards</h1>
+                <p class="text-gray-500 dark:text-gray-400">Click the card to see the answer</p>
+            </div>
+
+            <!-- Loading State -->
+            <div th:if="${flashcards.empty}"
+                class="bg-white dark:bg-slate-800 p-12 rounded-2xl shadow text-center border border-gray-100 dark:border-slate-700">
+                <p class="text-gray-600 dark:text-gray-300 mb-4">No flashcards found for this course yet.</p>
+                <form th:action="@{/student/course/{id}/flashcards/regenerate(id=${courseId})}" method="post">
+                    <button type="submit"
+                        class="inline-flex items-center px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">
+                        Generate Flashcards
+                    </button>
+                </form>
+            </div>
+
+            <!-- Main Study Interface -->
+            <div th:unless="${flashcards.empty}" x-data="flashcardApp" class="space-y-6">
+
+                <!-- Progress bar -->
+                <div class="w-full bg-gray-200 dark:bg-slate-700 rounded-full h-1.5 mb-6">
+                    <div class="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
+                        :style="'width: ' + ((currentIndex + 1) / cards.length * 100) + '%'"></div>
+                </div>
+
+                <!-- Flashcard -->
+                <div class="perspective w-full h-80 cursor-pointer" @click="flipped = !flipped">
+                    <div class="flip-card-inner" :class="{ 'flipped': flipped }">
+                        <!-- Front -->
+                        <div
+                            class="flip-card-front bg-white dark:bg-slate-800 shadow-xl border border-gray-100 dark:border-slate-700">
+                            <div class="text-center">
+                                <span
+                                    class="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-4 block">Question</span>
+                                <h2 class="text-2xl font-bold text-gray-900 dark:text-white"
+                                    x-text="cards[currentIndex]?.term"></h2>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-indigo-600 shadow-xl text-white">
+                            <div class="text-center">
+                                <span
+                                    class="text-xs font-bold text-indigo-200 uppercase tracking-widest mb-4 block">Answer</span>
+                                <p class="text-xl font-medium" x-text="cards[currentIndex]?.definition"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center justify-between mt-8">
+                    <button @click="if(currentIndex > 0) { currentIndex--; flipped = false; }"
+                        :disabled="currentIndex === 0"
+                        class="px-6 py-2 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-slate-700 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-50 transition">
+                        Previous
+                    </button>
+
+                    <span class="text-gray-600 dark:text-gray-400 font-medium">
+                        Card <span x-text="currentIndex + 1"></span> of <span x-text="cards.length"></span>
+                    </span>
+
+                    <button @click="if(currentIndex < cards.length - 1) { currentIndex++; flipped = false; }"
+                        :disabled="currentIndex === cards.length - 1"
+                        class="px-6 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 disabled:opacity-50 transition">
+                        Next
+                    </button>
+                </div>
+
+                <!-- Subtle Actions -->
+                <div class="flex justify-center space-x-6 pt-8 border-t border-gray-100 dark:border-slate-800">
+                    <form th:action="@{/student/course/{id}/flashcards/regenerate(id=${courseId})}" method="post">
+                        <button type="submit"
+                            class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">Regenerate
+                            Deck</button>
+                    </form>
+                    <form th:action="@{/student/course/{id}/flashcards/add-more(id=${courseId})}" method="post">
+                        <button type="submit" class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">Add
+                            More
+                            Cards</button>
+                    </form>
+                    <a th:href="@{/student/course/{id}(id=${courseId})}"
+                        class="text-sm text-gray-500 hover:underline">Back to Course</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Safe JSON injection -->
+        <script th:inline="javascript">
+            document.addEventListener('alpine:init', () => {
+                Alpine.data('flashcardApp', () => ({
+                    cards: /*[[${flashcards}]]*/[],
+                    currentIndex: 0,
+                    flipped: false,
+                }));
+            });
+        </script>
+    </div>
+</body>
+
+</html>

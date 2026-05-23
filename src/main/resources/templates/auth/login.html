@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" layout:decorate="~{layout/base}">
+
+<head>
+    <title>Login - AI Learning</title>
+</head>
+
+<body>
+    <div layout:fragment="content" class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="flex w-full max-w-5xl card overflow-hidden shadow-2xl">
+            <!-- Left Side: Login Form -->
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                <div class="mb-8">
+                    <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">Welcome back</h2>
+                    <p class="text-gray-600 dark:text-gray-400">Please enter your details to sign in.</p>
+                </div>
+
+                <div th:if="${param.error}"
+                    class="mb-6 p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-lg text-sm border border-red-200 dark:border-red-800 flex items-start space-x-2">
+                    <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Invalid username or password.</span>
+                </div>
+
+                <div th:if="${param.logout}"
+                    class="mb-6 p-4 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 rounded-lg text-sm border border-green-200 dark:border-green-800 flex items-start space-x-2">
+                    <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>You have been logged out successfully.</span>
+                </div>
+
+                <form th:action="@{/login}" method="post" class="space-y-6">
+                    <div>
+                        <label for="username" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                            Username
+                        </label>
+                        <input type="text" id="username" name="username" required autofocus class="input"
+                            placeholder="Enter your username">
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                            Password
+                        </label>
+                        <input type="password" id="password" name="password" required class="input"
+                            placeholder="Enter your password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full py-3 text-base font-semibold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                        </svg>
+                        Sign in
+                    </button>
+
+                    <div class="text-center pt-4 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">Don't have an account? </span>
+                        <a th:href="@{/register}"
+                            class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors">
+                            Sign up for free →
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Decorative Gradient -->
+            <div
+                class="hidden md:flex w-1/2 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 relative overflow-hidden items-center justify-center p-12">
+                <div class="absolute inset-0 bg-black/10"></div>
+
+                <!-- Content -->
+                <div class="relative z-10 text-white text-center">
+                    <div class="mb-8">
+                        <svg class="h-24 w-24 mx-auto text-white/90" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">AI-Powered Learning</h3>
+                    <p class="text-lg text-white/90 max-w-md mx-auto">
+                        Experience personalized quizzes, adaptive difficulty, and intelligent feedback tailored just for
+                        you.
+                    </p>
+
+                    <!-- Feature Pills -->
+                    <div class="flex flex-wrap gap-2 justify-center mt-8">
+                        <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium">
+                            Adaptive Learning
+                        </span>
+                        <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium">
+                            AI Grading
+                        </span>
+                        <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium">
+                            Progress Tracking
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Abstract Shapes -->
+                <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+                <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
